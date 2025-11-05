@@ -1,0 +1,145 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Gallery with Filters</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .filter-buttons {
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      background: #ddd;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+      border-radius: 8px;
+   
+    }
+  .filter-btn:hover,
+    .filter-btn.active {
+      background: #007bff;
+      color: white;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .image {
+      width: 300px;
+      height: 200px;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image img:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+    <h1>Image Gallery with Filter Option</h1>
+
+  <div class="filter-buttons">
+    <button class="filter-btn active" data-category="all">All</button>
+    <button class="filter-btn" data-category="nature">Nature</button>
+    <button class="filter-btn" data-category="animals">Animals</button>
+    <button class="filter-btn" data-category="food">Food</button>
+  </div>
+
+  <div class="gallery">
+    <div class="image nature"><img src="manali.jpg" alt="Nature"></div>
+    <div class="image animals"><img src="dog.jpg" alt="Animal"></div>
+    <div class="image food"><img src="food1.png" alt="Food"></div>
+    <div class="image nature"><img src="nature.jpeg" alt="Nature"></div>
+    <div class="image animals"><img src="cat.jpeg" alt="Animal"></div>
+    <div class="image food"><img src="food2.jpg" alt="Food"></div>
+    <div class="image animals"><img src="rabbit.jpg" alt="Animal"></div>
+    <div class="image nature"><img src="nature1.jpg" alt="Nature"></div>
+    <div class="image animals"><img src="lion.jpg" alt="Animal"></div>
+    <div class="image food"><img src="food3.jpg" alt="Food"></div>
+    <div class="image nature"><img src="nature2.jpg" alt="Nature"></div>
+    <div class="image animals"><img src="zebra.jpg" alt="Animal"></div>
+    <div class="image food"><img src="food6.jpg" alt="Food"></div>
+    <div class="image animals"><img src="tiger.jpg" alt="Animal"></div>
+        <div class="image food"><img src="food7.jpg" alt="Food"></div>
+<div class="image nature"><img src="nature3.jpeg" alt="Nature"></div>
+    <div class="image animals"><img src="Raccoon.jpg" alt="Animal"></div>
+    <div class="image food"><img src="food1.png" alt="Food"></div>
+    <div class="image nature"><img src="nature4.jpg" alt="Nature"></div>
+    <div class="image animals"><img src="birds1.jpg" alt="Animal"></div>
+    <div class="image food"><img src="food2.jpg" alt="Food"></div>
+    <div class="image animals"><img src="birds2.jpg" alt="Animal"></div>
+    <div class="image nature"><img src="nature5.jpg" alt="Nature"></div>
+    <div class="image animals"><img src="dear.jpg" alt="Animal"></div>
+    <div class="image food"><img src="food3.jpg" alt="Food"></div>
+    <div class="image nature"><img src="nature6.jpg" alt="Nature"></div>
+    <div class="image animals"><img src="bird3.jpg" alt="Animal"></div>
+    <div class="image food"><img src="food6.jpg" alt="Food"></div>
+    <div class="image animals"><img src="bird4.jpg" alt="Animal"></div>
+        <div class="image food"><img src="food7.jpg" alt="Food"></div>
+        <div class="image nature"><img src="nature7.jpg" alt="Nature"></div>
+         <div class="image food"><img src="food7.jpg" alt="Food"></div>
+       <div class="image nature"><img src="nature8.jpg" alt="Nature"></div>
+        <div class="image food"><img src="food8.jpg" alt="Food"></div>
+        <div class="image nature"><img src="nature9.jpg" alt="Nature"></div>
+         <div class="image animals"><img src="leopard.jpg" alt="Animal"></div>
+         <div class="image food"><img src="food10.jpg" alt="Food"></div>
+         <div class="image nature"><img src="nature10.jpg" alt="Nature"></div>
+          <div class="image animals"><img src="fox.jpg" alt="Animal"></div>
+          <div class="image food"><img src="food11.jpg" alt="Food"></div>
+          <div class="image food"><img src="food12.jpg" alt="Food"></div>
+          <div class="image food"><img src="food13.jpg" alt="Food"></div>
+  </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const images = document.querySelectorAll(".image");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        // Remove active class from all buttons
+        buttons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const category = button.getAttribute("data-category");
+
+        images.forEach(img => {
+          if (category === "all" || img.classList.contains(category)) {
+            img.style.display = "block";
+          } else {
+            img.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
